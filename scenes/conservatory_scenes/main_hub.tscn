@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cdx36ki4ykdlw"]
+
+[ext_resource type="PackedScene" uid="uid://bdmu8hyfyxs66" path="res://scenes/Character.tscn" id="1_3x4l8"]
+[ext_resource type="Texture2D" uid="uid://de2v5bo4mmpbl" path="res://assets/sprites/Entrance.png" id="1_5nj57"]
+[ext_resource type="Texture2D" uid="uid://dwola47g31hgo" path="res://assets/sprites/Wooden-floor-tile-1.png" id="2_tll5e"]
+[ext_resource type="Texture2D" uid="uid://hmp1ngdq4nh7" path="res://assets/sprites/Wooden-floor-tile-2.png" id="3_opuak"]
+[ext_resource type="PackedScene" uid="uid://53ay1f52oe4d" path="res://scenes/orange_candle_lit.tscn" id="5_opuak"]
+[ext_resource type="PackedScene" uid="uid://cw7pqh4ft66l5" path="res://scenes/blue_candle_lit.tscn" id="6_6mn4y"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6mn4y"]
+texture = ExtResource("2_tll5e")
+texture_region_size = Vector2i(360, 360)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-180, -180, 180, -180, 180, 180, -180, 180)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gup4g"]
+texture = ExtResource("3_opuak")
+texture_region_size = Vector2i(360, 360)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-180, -180, 180, -180, 180, 180, -180, 180)
+
+[sub_resource type="TileSet" id="TileSet_7ef8s"]
+tile_size = Vector2i(360, 360)
+physics_layer_0/collision_layer = 1
+sources/4 = SubResource("TileSetAtlasSource_6mn4y")
+sources/5 = SubResource("TileSetAtlasSource_gup4g")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eeurd"]
+normal = Vector2(1, 0)
+distance = 0.1262077
+
+[node name="Main Hub" type="Node2D" unique_id=188827454]
+
+[node name="Entrance" type="Sprite2D" parent="." unique_id=981875160]
+position = Vector2(1919.1251, -1077.625)
+scale = Vector2(2.0019531, 2.0025463)
+texture = ExtResource("1_5nj57")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1518682105]
+scale = Vector2(0.5, 0.5)
+tile_set = SubResource("TileSet_7ef8s")
+format = 2
+layer_0/tile_data = PackedInt32Array(-65529, 4, 0, -65528, 4, 0, -65527, 4, 0, -65526, 4, 0, -65525, 4, 0, -65524, 4, 0, -65523, 4, 0, -65522, 4, 0, -65521, 4, 0, -65520, 4, 0, -65519, 4, 0, -65518, 4, 0, -65517, 4, 0, -65516, 4, 0, -65515, 4, 0, -65514, 4, 0, -65530, 4, 0, -65531, 4, 0, -65532, 4, 0, -65533, 4, 0, -65534, 4, 0, -65535, 4, 0, -65536, 4, 0, -65513, 4, 0, -65512, 4, 0, -65511, 4, 0, -65510, 4, 0, -1, 4, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=701747656]
+position = Vector2(1920, -1080)
+scale = Vector2(9.47, 9.47)
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+
+[node name="Player" parent="." unique_id=189760703 instance=ExtResource("1_3x4l8")]
+z_index = 20
+position = Vector2(2370, -426.99997)
+scale = Vector2(9.47, 9.47)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=788084837]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1900014477]
+shape = SubResource("WorldBoundaryShape2D_eeurd")
+
+[node name="Orange Candle Lit" parent="." unique_id=374365870 instance=ExtResource("5_opuak")]
+position = Vector2(2234, -1342)
+
+[node name="Blue Candle Lit" parent="." unique_id=1012630372 instance=ExtResource("6_6mn4y")]
+position = Vector2(1531, -1432)

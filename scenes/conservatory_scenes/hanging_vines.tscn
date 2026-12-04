@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dm4ahkmiou6vm"]
+
+[ext_resource type="Texture2D" uid="uid://ebtl7srd522y" path="res://assets/sprites/conservatory_sprites/Hanging-vines.png" id="1_i5cvp"]
+
+[node name="Hanging Vines" type="Node2D" unique_id=2035329140]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1042415512]
+position = Vector2(365, -592)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_i5cvp")

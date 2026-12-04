@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cw7pqh4ft66l5"]
+
+[ext_resource type="Texture2D" uid="uid://crrw3yjiwa3i4" path="res://assets/sprites/Blue-candle-lit.png" id="1_nxgt6"]
+
+[node name="Blue Candle Lit" type="Node2D" unique_id=1012630372]
+position = Vector2(50, -91)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=587110395]
+position = Vector2(11, -3)
+texture = ExtResource("1_nxgt6")

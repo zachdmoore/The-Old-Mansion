@@ -1,0 +1,12 @@
+﻿# Godot 4+
+.godot/
+
+# Godot 3
+.import/
+
+# Exports and misc
+export.cfg
+export_presets.cfg
+*.translation
+.mono/
+data_*/

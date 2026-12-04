@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cqofs2dnkdu5i"]
+
+[ext_resource type="Texture2D" uid="uid://cvgwx08n0p3f1" path="res://assets/sprites/Library-foreground.png" id="1_ce7u0"]
+
+[node name="Library Foreground" type="Node2D" unique_id=299123426]
+z_index = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1086830920]
+
+[node name="LibraryForeground" type="Sprite2D" parent="." unique_id=921834738]
+position = Vector2(960, -2160)
+texture = ExtResource("1_ce7u0")

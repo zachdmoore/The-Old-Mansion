@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://chh7dapgcgr7y"]
+
+[ext_resource type="Texture2D" uid="uid://t6bikhsc2218" path="res://assets/sprites/Dresser.png" id="1_n0pgm"]
+
+[node name="Dresser" type="Node2D" unique_id=1878978959]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1685728056]
+position = Vector2(90, -90)
+texture = ExtResource("1_n0pgm")

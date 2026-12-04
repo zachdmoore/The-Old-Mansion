@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cad3yy847fxqw"]
+
+[ext_resource type="Texture2D" uid="uid://8h5nji6adauu" path="res://assets/sprites/conservatory_sprites/Hanging-plant-2.png" id="1_sklol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeurd"]
+size = Vector2(350, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y67ws"]
+size = Vector2(342, 20)
+
+[node name="Hanging Plant 2" type="Node2D" unique_id=1169667047]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141217581]
+position = Vector2(185, -544)
+texture = ExtResource("1_sklol")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=74595867]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=417872102]
+position = Vector2(183, -262.5)
+shape = SubResource("RectangleShape2D_eeurd")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1547869279]
+position = Vector2(185, -203)
+shape = SubResource("RectangleShape2D_y67ws")

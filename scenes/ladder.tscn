@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cwfvhdxhqil6u"]
+
+[ext_resource type="Texture2D" uid="uid://bnii2lc5tufm2" path="res://assets/sprites/Ladder.png" id="1_xxwne"]
+
+[node name="Ladder" type="Node2D" unique_id=1248893835]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1712883609]
+position = Vector2(49, -270)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_xxwne")

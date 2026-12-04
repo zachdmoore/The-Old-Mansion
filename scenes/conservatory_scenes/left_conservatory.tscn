@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dlkygh1s4iggm"]
+
+[ext_resource type="Texture2D" uid="uid://bpjaysm8f6kcp" path="res://assets/sprites/conservatory_sprites/Left-conservatory.png" id="1_q4mqq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w66gh"]
+resource_name = "Lower"
+size = Vector2(688, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeurd"]
+size = Vector2(606.5, 58)
+
+[node name="Left Conservatory" type="Node2D" unique_id=858498853]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=319274577]
+position = Vector2(722, -1193)
+texture = ExtResource("1_q4mqq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1690257183]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=462599548]
+position = Vector2(346, -1139)
+shape = SubResource("RectangleShape2D_w66gh")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1797981168]
+position = Vector2(304.75, -1865)
+shape = SubResource("RectangleShape2D_eeurd")
+one_way_collision = true

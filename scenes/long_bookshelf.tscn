@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://7mmd45vco2ic"]
+
+[ext_resource type="Texture2D" uid="uid://cnqxfu23idys7" path="res://assets/sprites/Bookshelf.png" id="1_tuqfh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeurd"]
+size = Vector2(173, 20)
+
+[node name="Long Bookshelf" type="Node2D" unique_id=422049798]
+z_index = -1
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=163473919]
+position = Vector2(86, -270)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tuqfh")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=772267524]
+position = Vector2(86, -678)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tuqfh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=431249702]
+position = Vector2(86, -1084)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tuqfh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=840283372]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1424262761]
+position = Vector2(86.5, -1332)
+shape = SubResource("RectangleShape2D_eeurd")

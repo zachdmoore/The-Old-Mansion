@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://chigecra14tdl"]
+
+[ext_resource type="Texture2D" uid="uid://bw534uqjo34u8" path="res://assets/sprites/conservatory_sprites/Vines.png" id="1_0dq1r"]
+
+[node name="Vines" type="Node2D" unique_id=1978883631]
+position = Vector2(724, -466)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=775381713]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_0dq1r")

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cvpu6wtn74n8x"]
+
+[ext_resource type="Texture2D" uid="uid://diuok4ma2s4of" path="res://assets/sprites/conservatory_sprites/Fountain.png" id="1_pe0cs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xceb"]
+size = Vector2(984, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeurd"]
+size = Vector2(1132, 281)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o8m2m"]
+size = Vector2(680, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7fru"]
+size = Vector2(474, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guskk"]
+size = Vector2(82, 126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c60ri"]
+size = Vector2(672, 194)
+
+[node name="Fountain" type="Node2D" unique_id=2061210454]
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=949378497]
+position = Vector2(604, -1119)
+texture = ExtResource("1_pe0cs")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1638300991]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=16594686]
+position = Vector2(604, -957)
+shape = SubResource("RectangleShape2D_5xceb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1680586535]
+position = Vector2(606, -250.5)
+shape = SubResource("RectangleShape2D_eeurd")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=501833796]
+position = Vector2(604, -1364)
+shape = SubResource("RectangleShape2D_o8m2m")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1480796159]
+position = Vector2(605, -1620)
+shape = SubResource("RectangleShape2D_d7fru")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=730952450]
+position = Vector2(606, -1733)
+shape = SubResource("RectangleShape2D_guskk")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=426076668]
+position = Vector2(598, -886)
+shape = SubResource("RectangleShape2D_c60ri")
