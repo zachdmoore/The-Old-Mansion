@@ -12,6 +12,17 @@ const PROMPT_DURATION := 4.0
 const PROMPT_FADE := 0.6
 const PROMPT_FONT := preload("res://assets/fonts/PixelOperator8.ttf")
 
+## Background music: started once here and never stopped, so it keeps
+## playing across scene changes.
+const MUSIC := preload("res://assets/sounds/geoffharvey-finding-mithral-openworld-game-375527.mp3")
+const MUSIC_VOLUME_DB := -8.0
+## Sound effects, played through play_sfx().
+const SFX_JUMP := preload("res://assets/sounds/u_qqkrn9bn55-jumplanding-398256.mp3")
+const SFX_CANDLE_OUT := preload("res://assets/sounds/freesound_community-match-sizzle-02-104778.mp3")
+const SFX_DOOR := preload("res://assets/sounds/two_hats-door-creak_1-632520.mp3")
+## The jump clip has ~0.24 s of near-silence before the sound; skip it.
+const SFX_JUMP_START := 0.23
+
 ## door_id of the last door the player went through ("" if none yet).
 var last_door_id: String = ""
 ## Level scene the player just completed, so the hub can place them at its
@@ -39,6 +50,29 @@ func _ready() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fade)
 	_register_input_actions()
+	_start_music()
+
+
+func _start_music() -> void:
+	var stream: AudioStreamMP3 = MUSIC
+	stream.loop = true
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = MUSIC_VOLUME_DB
+	add_child(player)
+	player.play()
+
+
+## Play a one-shot sound effect. The player lives on this autoload, so the
+## sound isn't cut off when the scene changes (e.g. the door creak).
+## start_at skips that many seconds of the clip (to trim leading silence).
+func play_sfx(stream: AudioStream, volume_db: float = 0.0, start_at: float = 0.0) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play(start_at)
 
 
 func is_transitioning() -> bool:
@@ -92,6 +126,7 @@ func complete_level(level_scene: String) -> void:
 	completed_levels[level_scene] = true
 	await get_tree().create_timer(LEVEL_END_PAUSE).timeout
 	return_from_scene = level_scene
+	play_sfx(SFX_DOOR)
 	await go_to(HUB_SCENE, "", LEVEL_END_FADE)
 	_level_ending = false
 

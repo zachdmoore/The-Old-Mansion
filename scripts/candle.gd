@@ -28,6 +28,7 @@ func interact(player: Node) -> void:
 	if not lit:
 		return
 	_set_lit(false)
+	SceneManager.play_sfx(SceneManager.SFX_CANDLE_OUT)
 	if player.current_interactable == self:
 		player.current_interactable = null
 	if _all_candles_out():

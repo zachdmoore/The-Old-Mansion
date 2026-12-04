@@ -26,6 +26,7 @@ func interact(player: Node) -> void:
 	if not is_active() or SceneManager.is_transitioning():
 		return
 	player.set_physics_process(false)
+	SceneManager.play_sfx(SceneManager.SFX_DOOR)
 	SceneManager.go_to(target_scene, door_id)
 
 

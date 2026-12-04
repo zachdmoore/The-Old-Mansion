@@ -64,6 +64,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		SceneManager.play_sfx(SceneManager.SFX_JUMP, 0.0, SceneManager.SFX_JUMP_START)
 
 	# Get the input direction and handle the movement/deceleration.
 	# Actions are defined in scene_manager.gd (_register_input_actions).
@@ -143,6 +144,7 @@ func _climb(_delta: float) -> void:
 		_stop_climbing()
 		if side != 0.0:
 			velocity = Vector2(signf(side) * SPEED, JUMP_VELOCITY)
+			SceneManager.play_sfx(SceneManager.SFX_JUMP, 0.0, SceneManager.SFX_JUMP_START)
 		move_and_slide()
 		return
 
