@@ -1,9 +1,23 @@
 [gd_scene format=3 uid="uid://53ay1f52oe4d"]
 
 [ext_resource type="Texture2D" uid="uid://fcb14l2rd0m0" path="res://assets/sprites/Orange-candle-lit.png" id="1_ncwk2"]
+[ext_resource type="Texture2D" uid="uid://dpg7fqry2b8ma" path="res://assets/sprites/Orange-candle.png" id="2_unlit"]
+[ext_resource type="Script" path="res://scripts/candle.gd" id="3_candl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_candle"]
+size = Vector2(320, 500)
 
 [node name="Orange Candle Lit" type="Node2D" unique_id=374365870]
+script = ExtResource("3_candl")
+lit_texture = ExtResource("1_ncwk2")
+unlit_texture = ExtResource("2_unlit")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=511712963]
 position = Vector2(62, -94)
 texture = ExtResource("1_ncwk2")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1716230984]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=926481375]
+position = Vector2(62, 0)
+shape = SubResource("RectangleShape2D_candle")

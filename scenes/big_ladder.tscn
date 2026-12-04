@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://67c6m12u8cp5"]
 
 [ext_resource type="Texture2D" uid="uid://btdfok7qumyak" path="res://assets/sprites/Big-ladder.png" id="1_xxwne"]
+[ext_resource type="Script" path="res://scripts/ladder.gd" id="2_ladsc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_climb"]
+size = Vector2(110, 590)
 
 [node name="Big Ladder" type="Node2D" unique_id=569563152]
 
@@ -8,3 +12,16 @@
 position = Vector2(49, -271)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_xxwne")
+
+[node name="ClimbArea" type="Area2D" parent="." unique_id=1310486617]
+script = ExtResource("2_ladsc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbArea" unique_id=727155090]
+position = Vector2(52, -296)
+shape = SubResource("RectangleShape2D_climb")
+
+[node name="Top" type="Marker2D" parent="ClimbArea" unique_id=1938471126]
+position = Vector2(52, -541)
+
+[node name="Bottom" type="Marker2D" parent="ClimbArea" unique_id=411952738]
+position = Vector2(52, -1)

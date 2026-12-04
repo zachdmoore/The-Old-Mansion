@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b1dk1o8s2vomi" path="res://assets/sprites/conservatory_sprites/Hanging-plant-1.png" id="1_kbjin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eeurd"]
-size = Vector2(347, 91)
+size = Vector2(347, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y67ws"]
 size = Vector2(356, 21)
@@ -17,7 +17,7 @@ texture = ExtResource("1_kbjin")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1676884281]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=73352169]
-position = Vector2(180.5, -231.5)
+position = Vector2(180.5, -268)
 shape = SubResource("RectangleShape2D_eeurd")
 one_way_collision = true
 

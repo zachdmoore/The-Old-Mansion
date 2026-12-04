@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://hmp1ngdq4nh7" path="res://assets/sprites/Wooden-floor-tile-2.png" id="3_opuak"]
 [ext_resource type="PackedScene" uid="uid://53ay1f52oe4d" path="res://scenes/orange_candle_lit.tscn" id="5_opuak"]
 [ext_resource type="PackedScene" uid="uid://cw7pqh4ft66l5" path="res://scenes/blue_candle_lit.tscn" id="6_6mn4y"]
+[ext_resource type="Script" uid="uid://385o473q2hhv" path="res://scripts/main_hub.gd" id="7_hubsc"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="8_door0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6mn4y"]
 texture = ExtResource("2_tll5e")
@@ -30,6 +32,7 @@ normal = Vector2(1, 0)
 distance = 0.1262077
 
 [node name="Main Hub" type="Node2D" unique_id=188827454]
+script = ExtResource("7_hubsc")
 
 [node name="Entrance" type="Sprite2D" parent="." unique_id=981875160]
 position = Vector2(1919.1251, -1077.625)
@@ -50,7 +53,7 @@ position_smoothing_enabled = true
 
 [node name="Player" parent="." unique_id=189760703 instance=ExtResource("1_3x4l8")]
 z_index = 20
-position = Vector2(2370, -426.99997)
+position = Vector2(1898, -197.00002)
 scale = Vector2(9.47, 9.47)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=788084837]
@@ -60,6 +63,28 @@ shape = SubResource("WorldBoundaryShape2D_eeurd")
 
 [node name="Orange Candle Lit" parent="." unique_id=374365870 instance=ExtResource("5_opuak")]
 position = Vector2(2234, -1342)
+level_scene = "res://scenes/library.tscn"
 
 [node name="Blue Candle Lit" parent="." unique_id=1012630372 instance=ExtResource("6_6mn4y")]
 position = Vector2(1531, -1432)
+level_scene = "res://scenes/conservatory_scenes/conservatory.tscn"
+
+[node name="Doors" type="Node2D" parent="." unique_id=530118842]
+
+[node name="Mystery Door Left" parent="Doors" unique_id=1406285517 instance=ExtResource("8_door0")]
+position = Vector2(728, -180)
+door_id = "mystery_left"
+
+[node name="Conservatory Door" parent="Doors" unique_id=1722930964 instance=ExtResource("8_door0")]
+position = Vector2(1535, -180)
+target_scene = "res://scenes/conservatory_scenes/conservatory.tscn"
+door_id = "conservatory"
+
+[node name="Library Door" parent="Doors" unique_id=297548103 instance=ExtResource("8_door0")]
+position = Vector2(2300, -180)
+target_scene = "res://scenes/library.tscn"
+door_id = "library"
+
+[node name="Mystery Door Right" parent="Doors" unique_id=1867395220 instance=ExtResource("8_door0")]
+position = Vector2(3110, -180)
+door_id = "mystery_right"

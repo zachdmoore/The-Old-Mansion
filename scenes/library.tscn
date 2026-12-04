@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://7mmd45vco2ic" path="res://scenes/long_bookshelf.tscn" id="20_i301k"]
 [ext_resource type="PackedScene" uid="uid://cwfvhdxhqil6u" path="res://scenes/ladder.tscn" id="21_df4s2"]
 [ext_resource type="PackedScene" uid="uid://chh7dapgcgr7y" path="res://scenes/dresser.tscn" id="22_84c7h"]
-[ext_resource type="PackedScene" uid="uid://53ay1f52oe4d" path="res://scenes/orange_candle_lit.tscn" id="23_4tdbw"]
+[ext_resource type="PackedScene" uid="uid://53ay1f52oe4d" path="res://scenes/orange_candle_lit.tscn" id="23_7ef8s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e1j6l"]
 texture = ExtResource("3_b5ts1")
@@ -144,20 +144,20 @@ sources/20 = SubResource("TileSetAtlasSource_37s47")
 
 [node name="Library" type="Node2D" unique_id=1474896681]
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1514622783]
-z_index = -100
-position = Vector2(-1134, -2979)
-texture = ExtResource("1_7ef8s")
-
 [node name="Player" parent="." unique_id=189760703 instance=ExtResource("2_dmaae")]
 z_index = 20
-position = Vector2(-433.00003, -2670.9998)
+position = Vector2(-2548.0002, -5.000003)
 scale = Vector2(9.47, 9.47)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=711331295]
 position = Vector2(0, 1)
 zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1514622783]
+z_index = -100
+position = Vector2(-1134, -2979)
+texture = ExtResource("1_7ef8s")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=77494082]
 z_index = 10
@@ -313,18 +313,8 @@ scale = Vector2(2, 2)
 [node name="Dresser" parent="." unique_id=1878978959 instance=ExtResource("22_84c7h")]
 position = Vector2(1179, -5218)
 
-[node name="Orange Candle" parent="." unique_id=374365870 instance=ExtResource("23_4tdbw")]
-position = Vector2(1205, -5396)
-
 [node name="Dresser2" parent="." unique_id=1997765679 instance=ExtResource("22_84c7h")]
 position = Vector2(-2531, -1399)
-
-[node name="Orange Candle2" parent="." unique_id=1257454286 instance=ExtResource("23_4tdbw")]
-position = Vector2(-2504, -1576)
-
-[node name="Orange Candle3" parent="." unique_id=677339752 instance=ExtResource("23_4tdbw")]
-position = Vector2(-3698, -4796)
-scale = Vector2(0.7, 0.7)
 
 [node name="Dresser3" parent="." unique_id=108369957 instance=ExtResource("22_84c7h")]
 position = Vector2(-3746, -4619)
@@ -340,3 +330,12 @@ z_index = 20
 position = Vector2(-3065, 91)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("14_silad")
+
+[node name="Orange Candle Lit" parent="." unique_id=374365870 instance=ExtResource("23_7ef8s")]
+position = Vector2(-2507, -1576)
+
+[node name="Orange Candle Lit2" parent="." unique_id=412360543 instance=ExtResource("23_7ef8s")]
+position = Vector2(-3724, -4794)
+
+[node name="Orange Candle Lit3" parent="." unique_id=1399858672 instance=ExtResource("23_7ef8s")]
+position = Vector2(1204, -5398)
