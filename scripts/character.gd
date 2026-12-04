@@ -74,6 +74,23 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+	_update_animation(direction)
+
+
+## Pick idle/run/jump/fall and face the way the player is moving.
+## Facing is kept when no direction is held, so the player stays turned left.
+func _update_animation(direction: float) -> void:
+	if direction < 0.0:
+		_sprite.flip_h = true
+	elif direction > 0.0:
+		_sprite.flip_h = false
+
+	if not is_on_floor():
+		_sprite.play("jump" if velocity.y < 0.0 else "fall")
+	elif direction != 0.0:
+		_sprite.play("run")
+	else:
+		_sprite.play("idle")
 
 
 # --- Ladders -----------------------------------------------------------------
@@ -133,8 +150,9 @@ func _climb(_delta: float) -> void:
 	velocity = Vector2(0.0, vertical * CLIMB_SPEED)
 	move_and_slide()
 
+	# No climb animation yet: use idle, animating only while moving.
 	if vertical != 0.0:
-		_sprite.play()
+		_sprite.play("idle")
 	else:
 		_sprite.pause()
 
@@ -152,6 +170,7 @@ func _start_climbing(ladder: Node) -> void:
 	climbing = true
 	_ladder = ladder
 	velocity = Vector2.ZERO
+	_sprite.play("idle")
 	global_position.x = ladder.get_center_x()
 
 

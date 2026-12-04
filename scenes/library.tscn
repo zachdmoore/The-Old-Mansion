@@ -152,6 +152,11 @@ scale = Vector2(9.47, 9.47)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=711331295]
 position = Vector2(0, 1)
 zoom = Vector2(0.5, 0.5)
+limit_left = -4500
+limit_top = -6660
+limit_right = 2160
+limit_bottom = 720
+limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1514622783]
