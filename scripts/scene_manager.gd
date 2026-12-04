@@ -7,6 +7,10 @@ const HUB_SCENE := "res://scenes/conservatory_scenes/main_hub.tscn"
 ## After the last candle goes out: pause this long (s), then fade out this slowly (s).
 const LEVEL_END_PAUSE := 1.0
 const LEVEL_END_FADE := 1.2
+## One-time hint prompts: visible this long (s), then fade out over PROMPT_FADE (s).
+const PROMPT_DURATION := 4.0
+const PROMPT_FADE := 0.6
+const PROMPT_FONT := preload("res://assets/fonts/PixelOperator8.ttf")
 
 ## door_id of the last door the player went through ("" if none yet).
 var last_door_id: String = ""
@@ -15,6 +19,8 @@ var last_door_id: String = ""
 var return_from_scene: String = ""
 ## True once the hub's "how to enter a door" prompt has been shown this session.
 var hub_prompt_shown := false
+## True once the "douse the candle" prompt has been shown this session.
+var candle_prompt_shown := false
 ## Scene paths of completed levels (this play session only).
 var completed_levels: Dictionary = {}
 
@@ -37,6 +43,41 @@ func _ready() -> void:
 
 func is_transitioning() -> bool:
 	return _transitioning
+
+
+## On-screen hint text: a label in the game's pixel font with a black outline.
+func make_prompt_label(text: String, font_size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", PROMPT_FONT)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_constant_override("outline_size", maxi(font_size / 4, 4))
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	return label
+
+
+## Keep node visible for PROMPT_DURATION seconds, fade it out, then free it.
+func fade_out_prompt(node: CanvasItem) -> void:
+	var tween := node.create_tween()
+	tween.tween_interval(PROMPT_DURATION)
+	tween.tween_property(node, "modulate:a", 0.0, PROMPT_FADE)
+	tween.tween_callback(node.queue_free)
+
+
+## Show a hint at the bottom of the screen in the current scene (freed with the scene).
+func show_screen_prompt(text: String) -> void:
+	var layer := CanvasLayer.new()
+	get_tree().current_scene.add_child(layer)
+	var label := make_prompt_label(text, 32)
+	label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	label.position.y -= 60
+	layer.add_child(label)
+	fade_out_prompt(label)
 
 
 func is_level_complete(level_scene: String) -> bool:

@@ -5,8 +5,10 @@ extends Node2D
 ## themselves (see candle.gd, level_scene).
 
 const PROMPT_TEXT := "Press SPACE or the RIGHT button on a controller at a door to enter"
-const PROMPT_DURATION := 4.0
-const PROMPT_FADE := 0.6
+## World-space area of the hub's floor tile row (y -180..0) across the visible room.
+const PROMPT_RECT := Rect2(0, -180, 3840, 180)
+## In world pixels; the hub camera's 0.5 zoom shows it at half this size.
+const PROMPT_FONT_SIZE := 52
 
 
 func _ready() -> void:
@@ -29,24 +31,12 @@ func _place_player_at_last_door() -> void:
 			return
 
 
+## The prompt is placed in the world, inside the strip of dark floor tiles
+## below the knight's feet, so it never covers the knight whatever the window shape.
 func _show_prompt() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-
-	var label := Label.new()
-	label.text = PROMPT_TEXT
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	label.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	label.position.y -= 80
-	label.add_theme_font_override("font", load("res://assets/fonts/PixelOperator8.ttf"))
-	label.add_theme_font_size_override("font_size", 32)
-	label.add_theme_constant_override("outline_size", 8)
-	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	layer.add_child(label)
-
-	var tween := create_tween()
-	tween.tween_interval(PROMPT_DURATION)
-	tween.tween_property(label, "modulate:a", 0.0, PROMPT_FADE)
-	tween.tween_callback(layer.queue_free)
+	var label := SceneManager.make_prompt_label(PROMPT_TEXT, PROMPT_FONT_SIZE)
+	label.position = PROMPT_RECT.position
+	label.size = PROMPT_RECT.size
+	label.z_index = 25
+	add_child(label)
+	SceneManager.fade_out_prompt(label)

@@ -46,9 +46,15 @@ func _all_candles_out() -> bool:
 	return true
 
 
+const PROMPT_TEXT := "Press SPACE or the RIGHT button to douse the candle"
+
+
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player") and lit:
 		body.current_interactable = self
+		if not SceneManager.candle_prompt_shown:
+			SceneManager.candle_prompt_shown = true
+			SceneManager.show_screen_prompt(PROMPT_TEXT)
 
 
 func _on_body_exited(body: Node) -> void:
